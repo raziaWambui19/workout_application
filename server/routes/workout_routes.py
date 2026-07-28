@@ -1,47 +1,54 @@
+from datetime import datetime
+
 from flask import Blueprint, request, jsonify
-from models import db, Exercise
-from schemas import (
-    exercise_schema,
-    exercises_schema,
+from server.models import db, Workout, WorkoutExercise 
+from server.schemas import (
+    workout_schema,
+    workouts_schema,
+    
 )
 
-api = Blueprint("api", _name_)
-#Exercise Routes
-# Get all exercises
-@api.route("/exercises", methods=["GET"])
-def get_exercises():
-    exercises = Exercise.query.all()
-    return exercises_schema.jsonify(exercises), 200
-# Get one exercise
-@api.route("/exercises/<int:id>", methods=["GET"])
-def get_exercise(id):
-    exercise = Exercise.query.get_or_404(id)
-    return exercise_schema.jsonify(exercise), 200
-# Create exercise
-@api.route("/exercises", methods=["POST"])
-def create_exercise():
+api = Blueprint("api", __name__)
+
+# Get all workouts
+@api.route("/workouts", methods=["GET"])
+def get_workouts():
+    workouts = Workout.query.all()
+    return workouts_schema.dump(workouts), 200
+# Get one workout
+@api.route("/workouts/<int:id>", methods=["GET"])
+def get_workout(id):
+    workout = Workout.query.get_or_404(id)
+    return workout_schema.dump(workout), 200
+# Create workout
+@api.route("/workouts", methods=["POST"])
+def create_workout():
     data = request.get_json()
 
-    errors = exercise_schema.validate(data)
+    errors = workout_schema.validate(data)
     if errors:
         return jsonify(errors), 400
 
-    exercise = Exercise(
-        name=data["name"],
-        category=data["category"],
-        equipment_needed=data["equipment_needed"]
+    workout_date = data["date"]
+    if isinstance(workout_date, str):
+        workout_date = datetime.strptime(workout_date, "%Y-%m-%d").date()
+
+    workout = Workout(
+        date=workout_date,
+        duration_minutes=data["duration_minutes"],
+        notes=data.get("notes")
     )
 
-    db.session.add(exercise)
+    db.session.add(workout)
     db.session.commit()
 
-    return exercise_schema.jsonify(exercise), 201
-# Delete exercise
-@api.route("/exercises/<int:id>", methods=["DELETE"])
-def delete_exercise(id):
-    exercise = Exercise.query.get_or_404(id)
+    return workout_schema.dump(workout), 201
+# Delete workout
+@api.route("/workouts/<int:id>", methods=["DELETE"])
+def delete_workout(id):
+    workout = Workout.query.get_or_404(id)
 
-    db.session.delete(exercise)
+    db.session.delete(workout)
     db.session.commit()
 
-    return jsonify({"message": "Exercise deleted successfully"}), 200
+    return jsonify({"message": "Workout deleted successfully"}), 200

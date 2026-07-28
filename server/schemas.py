@@ -16,7 +16,7 @@ class ExerciseSchema(ma.Schema):
             "category",
             "equipment_needed"
         )
-
+    id = ma.Integer(dump_only=True)
     name = ma.String(
         required=True,
         validate=Length(min=2, max=100)
@@ -46,7 +46,8 @@ class WorkoutSchema(ma.Schema):
             "duration_minutes",
             "notes"
         )
-
+    id = ma.Integer(dump_only=True)
+    date = ma.Date(required=True)
     duration_minutes = ma.Integer(
         required=True,
         validate=Range(min=1)
@@ -70,7 +71,7 @@ class WorkoutExerciseSchema(ma.Schema):
             "sets",
             "duration_seconds"
         )
-
+    id = ma.Integer(dump_only=True)
     workout_id = ma.Integer(required=True)
 
     exercise_id = ma.Integer(required=True)
