@@ -1,9 +1,11 @@
 from flask import Blueprint, request, jsonify
-from models import db, Workout, Exercise, WorkoutExercise
-from schemas import (
+from server.models import db, Workout, Exercise, WorkoutExercise
+from server.schemas import (
     
     workout_exercise_schema,
 )
+
+api = Blueprint("workout_exercise_api", __name__)
 
 #WorkoutExercise Route
 # Add exercise to a workout
@@ -31,4 +33,4 @@ def add_exercise_to_workout(workout_id, exercise_id):
     db.session.add(workout_exercise)
     db.session.commit()
 
-    return workout_exercise_schema.jsonify(workout_exercise), 201
+    return workout_exercise_schema.dump(workout_exercise), 201

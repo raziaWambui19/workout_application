@@ -4,7 +4,7 @@ from sqlalchemy import CheckConstraint, UniqueConstraint
 from datetime import date 
 
 db = SQLAlchemy()
-class exercise (db.Model):
+class Exercise (db.Model):
     __tablename__ = "exercises"
     
 
@@ -38,7 +38,7 @@ class exercise (db.Model):
 # Workout Model
 # ==========================
 class Workout(db.Model):
-    _tablename_ = "workouts"
+    __tablename__ = "workouts"
 
     id = db.Column(db.Integer, primary_key=True)
     date = db.Column(db.Date, nullable=False, default=date.today)
@@ -53,7 +53,7 @@ class Workout(db.Model):
     )
 
     # Table Constraint
-    _table_args_ = (
+    __table_args__ = (
         CheckConstraint("duration_minutes > 0",
                         name="check_duration_positive"),
     )
@@ -70,7 +70,7 @@ class Workout(db.Model):
 # WorkoutExercise Model
 # ==========================
 class WorkoutExercise(db.Model):
-    _tablename_ = "workout_exercises"
+    __tablename__ = "workout_exercises"
 
     id = db.Column(db.Integer, primary_key=True)
 
@@ -102,7 +102,7 @@ class WorkoutExercise(db.Model):
     )
 
     # Table Constraints
-    _table_args_ = (
+    __table_args__ = (
         CheckConstraint("reps > 0", name="check_reps_positive"),
         CheckConstraint("sets > 0", name="check_sets_positive"),
         CheckConstraint("duration_seconds >= 0",
