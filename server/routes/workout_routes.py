@@ -23,6 +23,7 @@ def get_workout(id):
 # Create workout
 @api.route("/workouts", methods=["POST"])
 def create_workout():
+    print(request.content_type)
     data = request.get_json()
 
     errors = workout_schema.validate(data)

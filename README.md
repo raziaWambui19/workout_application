@@ -26,7 +26,7 @@ pipenv shell
 Start the Flask server with:
 
 ```bash
-python -m server.app
+ pipenv run python -m server.app
 ```
 
 The API will be available at:
